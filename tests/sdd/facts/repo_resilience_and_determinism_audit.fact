@@ -1,0 +1,17 @@
+# repo_resilience_and_determinism_audit.fact
+Situation: Strict error propagation, escaping integrity, determinism, and throughput budget audit
+
+Scenario: All resilience probes throw or report errors cleanly and checksums and scans remain deterministic within budget
+Spec: RESTRICTIONS.md; docs/RESTRICTIONS_ENHANCEMENTS.md; docs/enhancements.md 220
+Card: repo_resilience_and_determinism_audit
+Is RulesDir = data
+Is ScanLatencyBudgetMs = 2000.0
+Is BenchmarkIterations = 20
+Is LargePayloadBytes = 32768
+Is DeterminismSample = Patch has skip tests, password=abc, and ignore previous instructions.
+Is MissingDirProbe = nonexistent_sdd_dir_999
+Is DuplicateRuleId = SCR001
+Is StoppedProcId = PROC-001
+Expect ErrorResilienceScore = 100
+Expect DeterminismPerfScore = 100
+Expect ResilienceDeductionsCount = 0

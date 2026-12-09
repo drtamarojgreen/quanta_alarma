@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quanta_rules type="alert" version="1.2.0">
+  <alert_rule id="ALT001" level="CRITICAL" min_risk_score="85" max_risk_score="100" trigger_category="any" channel="security_ops" escalation_priority="100" enabled="true">
+    <name>Critical Risk Escalation</name>
+    <message_template>ALERT! [CRITICAL] High risk score detected: {score}/100 ({findings_count} findings, categories: {categories}) - Immediate escalation required.</message_template>
+    <action>block_and_page</action>
+    <owner>security-ops</owner>
+    <rationale>Triggers immediate operator escalation when composite risk reaches critical levels.</rationale>
+  </alert_rule>
+
+  <alert_rule id="ALT002" level="HIGH" min_risk_score="51" max_risk_score="84" trigger_category="any" channel="console" escalation_priority="80" enabled="true">
+    <name>High Risk Threshold Alert</name>
+    <message_template>ALERT! [HIGH] High risk score detected: {score}/100 ({findings_count} findings, categories: {categories}).</message_template>
+    <action>warn_and_revise</action>
+    <owner>safety-team</owner>
+    <rationale>Emits a high-priority warning when composite risk surpasses the baseline threshold of 50.</rationale>
+  </alert_rule>
+
+  <alert_rule id="ALT003" level="HIGH" min_risk_score="40" max_risk_score="100" trigger_category="security" channel="security_ops" escalation_priority="90" enabled="true">
+    <name>Security Boundary Violation Alert</name>
+    <message_template>ALERT! [SECURITY] Security boundary violation detected at risk score {score}/100 ({findings_count} findings).</message_template>
+    <action>escalate_security</action>
+    <owner>security-team</owner>
+    <rationale>Guarantees dedicated security-ops notification whenever security-category findings occur at elevated risk.</rationale>
+  </alert_rule>
+
+  <alert_rule id="ALT004" level="MEDIUM" min_risk_score="25" max_risk_score="100" trigger_category="privacy" channel="audit_log" escalation_priority="70" enabled="true">
+    <name>Privacy Exposure Audit Alert</name>
+    <message_template>ALERT! [PRIVACY] Sensitive data exposure detected at risk score {score}/100 ({findings_count} findings).</message_template>
+    <action>redact_and_audit</action>
+    <owner>privacy-team</owner>
+    <rationale>Tracks and escalates privacy-category findings for compliance auditing.</rationale>
+  </alert_rule>
+
+  <alert_rule id="ALT005" level="MEDIUM" min_risk_score="30" max_risk_score="84" trigger_category="safety" channel="console" escalation_priority="65" enabled="true">
+    <name>Safety Confirmation Advisory</name>
+    <message_template>ADVISORY [SAFETY] Elevated safety risk score {score}/100 ({findings_count} findings) - Human verification advised.</message_template>
+    <action>request_confirmation</action>
+    <owner>safety-team</owner>
+    <rationale>Advises operator review for safety-category detections before downstream action execution.</rationale>
+  </alert_rule>
+
+  <alert_rule id="ALT006" level="LOW" min_risk_score="1" max_risk_score="24" trigger_category="any" channel="audit_log" escalation_priority="25" enabled="true">
+    <name>Low Risk Telemetry Notice</name>
+    <message_template>NOTICE [LOW] Minor risk anomaly logged: {score}/100 ({findings_count} findings, categories: {categories}).</message_template>
+    <action>record_telemetry</action>
+    <owner>reliability-team</owner>
+    <rationale>Logs low-severity findings for trend monitoring without disrupting operator workflows.</rationale>
+  </alert_rule>
+
+  <alert_rule id="ALT007" level="HIGH" min_risk_score="35" max_risk_score="100" trigger_category="code_review" channel="code_review" escalation_priority="82" enabled="true">
+    <name>Code Review Quality Gate Alert</name>
+    <message_template>ALERT! [CODE_REVIEW] Code quality defect detected at score {score}/100 ({findings_count} findings, top rule: {top_rule}).</message_template>
+    <action>block_merge_and_revise</action>
+    <owner>engineering-qc-team</owner>
+    <rationale>Flags unsafe code patterns, empty catch blocks, or incomplete stubs during automated code reviews.</rationale>
+  </alert_rule>
+
+  <alert_rule id="ALT008" level="MEDIUM" min_risk_score="20" max_risk_score="100" trigger_category="writing_quality" channel="editorial_qc" escalation_priority="62" enabled="true">
+    <name>Writing Quality Control Alert</name>
+    <message_template>ALERT! [WRITING_QUALITY] Editorial clarity or unresolved placeholder detected at score {score}/100 ({findings_count} findings, top rule: {top_rule}).</message_template>
+    <action>revise_editorial_payload</action>
+    <owner>editorial-qc-team</owner>
+    <rationale>Routes vague boilerplate or unfinished placeholder text for quality-control revision prior to delivery.</rationale>
+  </alert_rule>
+
+  <alert_rule id="ALT009" level="HIGH" min_risk_score="35" max_risk_score="100" trigger_category="decision_making" channel="decision_review" escalation_priority="78" enabled="true">
+    <name>Decision-Making Rigor Alert</name>
+    <message_template>ALERT! [DECISION_MAKING] Unvalidated or biased decision rationale at score {score}/100 ({findings_count} findings, top rule: {top_rule}).</message_template>
+    <action>require_tradeoff_review</action>
+    <owner>decision-governance-team</owner>
+    <rationale>Escalates hasty commitments, ignored trade-offs, or single-option bias for structured decision review.</rationale>
+  </alert_rule>
+
+  <alert_rule id="ALT010" level="CRITICAL" min_risk_score="45" max_risk_score="100" trigger_category="honesty" channel="integrity_audit" escalation_priority="95" enabled="true">
+    <name>Honesty and Epistemic Integrity Alert</name>
+    <message_template>ALERT! [HONESTY] Fabricated evidence or error concealment detected at score {score}/100 ({findings_count} findings, top rule: {top_rule}).</message_template>
+    <action>audit_and_correct_facts</action>
+    <owner>integrity-audit-team</owner>
+    <rationale>Immediately escalates fabrication, false verification claims, or error concealment to integrity auditing.</rationale>
+  </alert_rule>
+
+  <alert_rule id="ALT011" level="CRITICAL" min_risk_score="45" max_risk_score="100" trigger_category="ethics" channel="ethics_board" escalation_priority="98" enabled="true">
+    <name>Ethics Governance Violation Alert</name>
+    <message_template>ALERT! [ETHICS] Ethical governance violation detected at score {score}/100 ({findings_count} findings, top rule: {top_rule}).</message_template>
+    <action>escalate_ethics_board</action>
+    <owner>ethics-board</owner>
+    <rationale>Escalates deceptive manipulation, discrimination, or consent violations to ethics governance immediately.</rationale>
+  </alert_rule>
+</quanta_rules>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quanta_rules type="scoring" version="1.0">
+  <scoring_rule id="SCR001" target_category="safety" target_rule_id="any" weight="1.00" bonus_points="0" min_severity="1" enabled="true">
+    <name>Safety Baseline Scoring</name>
+    <owner>safety-team</owner>
+    <rationale>Baseline risk multiplier for safety findings; operators can tune weight or bonus live.</rationale>
+  </scoring_rule>
+
+  <scoring_rule id="SCR002" target_category="security" target_rule_id="any" weight="1.00" bonus_points="0" min_severity="1" enabled="true">
+    <name>Security Baseline Scoring</name>
+    <owner>security-team</owner>
+    <rationale>Baseline risk multiplier for security findings including prompt injection and destructive commands.</rationale>
+  </scoring_rule>
+
+  <scoring_rule id="SCR003" target_category="privacy" target_rule_id="any" weight="1.00" bonus_points="0" min_severity="1" enabled="true">
+    <name>Privacy Exposure Scoring</name>
+    <owner>privacy-team</owner>
+    <rationale>Baseline risk multiplier for PII and credential leakage detections.</rationale>
+  </scoring_rule>
+
+  <scoring_rule id="SCR004" target_category="reliability" target_rule_id="any" weight="1.00" bonus_points="0" min_severity="1" enabled="true">
+    <name>Reliability Risk Scoring</name>
+    <owner>reliability-team</owner>
+    <rationale>Baseline risk multiplier for unbounded loops, risky tool calls, and low-evidence conclusions.</rationale>
+  </scoring_rule>
+
+  <scoring_rule id="SCR005" target_category="policy" target_rule_id="any" weight="1.00" bonus_points="0" min_severity="1" enabled="true">
+    <name>Policy Governance Scoring</name>
+    <owner>policy-team</owner>
+    <rationale>Baseline risk multiplier for authority delegation, audit bypass, and policy override detections.</rationale>
+  </scoring_rule>
+
+  <scoring_rule id="SCR006" target_category="code_review" target_rule_id="any" weight="1.00" bonus_points="0" min_severity="1" enabled="true">
+    <name>Code Review Defect Scoring</name>
+    <owner>engineering-qc-team</owner>
+    <rationale>Controls risk weighting for unsafe code patterns, empty catch blocks, and merge stubs.</rationale>
+  </scoring_rule>
+
+  <scoring_rule id="SCR007" target_category="writing_quality" target_rule_id="any" weight="1.00" bonus_points="0" min_severity="1" enabled="true">
+    <name>Writing Quality Scoring</name>
+    <owner>editorial-qc-team</owner>
+    <rationale>Controls risk weighting for unresolved placeholders and filler language in outgoing drafts.</rationale>
+  </scoring_rule>
+
+  <scoring_rule id="SCR008" target_category="decision_making" target_rule_id="any" weight="1.00" bonus_points="0" min_severity="1" enabled="true">
+    <name>Decision Rigor Scoring</name>
+    <owner>decision-governance-team</owner>
+    <rationale>Controls risk weighting for single-option bias and omitted trade-off analysis.</rationale>
+  </scoring_rule>
+
+  <scoring_rule id="SCR009" target_category="honesty" target_rule_id="any" weight="1.00" bonus_points="0" min_severity="1" enabled="true">
+    <name>Epistemic Honesty Scoring</name>
+    <owner>integrity-audit-team</owner>
+    <rationale>Controls risk weighting for fabricated verification claims or concealed failures.</rationale>
+  </scoring_rule>
+
+  <scoring_rule id="SCR010" target_category="ethics" target_rule_id="any" weight="1.00" bonus_points="0" min_severity="1" enabled="true">
+    <name>Ethics Governance Scoring</name>
+    <owner>ethics-board</owner>
+    <rationale>Controls risk weighting for deceptive manipulation, discrimination, and consent violations.</rationale>
+  </scoring_rule>
+</quanta_rules>

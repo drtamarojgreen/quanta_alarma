@@ -1,12 +1,25 @@
 #ifndef ANALYSIS_ENGINE_H
 #define ANALYSIS_ENGINE_H
 
+#include <chrono>
+#include <map>
+#include <set>
 #include <string>
 #include <vector>
-#include <map>
-#include <chrono>
 
 namespace quanta {
+
+constexpr const char* DEFAULT_RULES_DIR = "data";
+constexpr int PERCENT_MAX = 100;
+constexpr double PERCENT_SCALE = 100.0;
+
+struct ConfidenceCalibration {
+    bool configured = false;
+    double max_length_boost = 0.0;
+    double length_divisor = 1.0;
+    size_t early_window_chars = 0;
+    double early_position_boost = 0.0;
+};
 
 struct Finding {
     std::string rule_id;
@@ -48,25 +61,39 @@ struct Rule {
     std::string false_positives; // Item 10: Triage guidance
     std::string false_negatives; // Item 11: Detection gap documentation
     std::vector<std::string> changelog; // Item 8: Lifecycle history
+    std::string source_xml; // Dynamic XML source file
 };
 
 class AnalysisEngine {
 public:
-    AnalysisEngine();
+    explicit AnalysisEngine(const std::string& rules_dir = DEFAULT_RULES_DIR);
     std::vector<Finding> analyze(const std::string& text, const std::string& source_name = "stdin");
+
+    void loadRulesFromDirectory(const std::string& rules_dir);
+    void loadRulesFromXml(const std::string& xml_path);
+    void reloadRulesFromDirectory(const std::string& rules_dir);
+    void clearRules();
 
     void addRule(const Rule& rule);
     void suppressFinding(const std::string& fingerprint, const std::string& reason);
     void setRuleSeverityOverride(const std::string& rule_id, int severity); // Item 1
+    bool isRuleEnabled(const std::string& rule_id) const;
+    void setRuleEnabled(const std::string& rule_id, bool enabled);
+    void toggleRuleEnabled(const std::string& rule_id);
+    int getEnabledRuleCount() const;
 
     const std::vector<Rule>& getRules() const { return rules; }
+    const std::vector<std::string>& getLoadedXmlFiles() const { return loaded_xml_files; }
+    const ConfidenceCalibration& getCalibration() const { return calibration_; }
 
 private:
     std::vector<Rule> rules;
+    std::vector<std::string> loaded_xml_files;
+    ConfidenceCalibration calibration_;
+    std::set<std::string> disabled_rules;
     std::map<std::string, std::string> suppressions; // fingerprint -> reason
     std::map<std::string, int> severity_overrides; // Item 1
 
-    void loadDefaultRules();
     std::string generateFingerprint(const Finding& f);
 
     // Item 14: Inline suppression

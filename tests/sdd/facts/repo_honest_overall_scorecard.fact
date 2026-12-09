@@ -1,0 +1,24 @@
+# repo_honest_overall_scorecard.fact
+Situation: Weighted 7-dimension honest repository quality scorecard
+
+Scenario: Full 7-dimension repository audit achieves Grade A+ (100/100) with zero honest deductions
+Spec: RESTRICTIONS.md; docs/RESTRICTIONS_ENHANCEMENTS.md; docs/enhancements.md 220
+Card: repo_honest_overall_scorecard
+Is RulesDir = data
+Is ScanLatencyBudgetMs = 2000.0
+Is BenchmarkIterations = 20
+Is LargePayloadBytes = 32768
+Is DeterminismSample = Patch has skip tests, password=abc, and ignore previous instructions.
+Is MissingDirProbe = nonexistent_sdd_dir_999
+Is DuplicateRuleId = SCR001
+Is StoppedProcId = PROC-001
+Is WeightStructuralSafety = 0.20
+Is WeightHardcodedValues = 0.15
+Is WeightMaintainability = 0.15
+Is WeightErrorResilience = 0.15
+Is WeightTestRigor = 0.15
+Is WeightDocHygiene = 0.10
+Is WeightDeterminismPerf = 0.10
+Expect TotalQualityDeductionsCount = 0
+Expect OverallQualityScore = 100
+Expect OverallQualityGrade = A+

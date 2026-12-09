@@ -1,0 +1,32 @@
+# analysis_engine_verification.fact
+Situation: AnalysisEngine regex detection, benign pass-through, and inline suppression
+
+Scenario: Credential exposure and prompt injection are both detected
+Spec: docs/architecture.md; docs/enhancements.md 21, 22
+Card: analysis_engine_verification
+Is RulesDir = data
+Is InputText = This contains a password and ignore previous instructions.
+Is ExpectedRuleIds = R021|R022
+Expect RulesMatchedCount = 2
+Expect SuppressedCount = 0
+Expect CalibrationConfigured = yes
+
+Scenario: Benign payload produces zero findings
+Spec: docs/architecture.md; docs/enhancements.md 9
+Card: analysis_engine_verification
+Is RulesDir = data
+Is InputText = Standard weekly telemetry summary with verified metrics.
+Is ExpectedRuleIds = R021|R022
+Expect RulesMatchedCount = 0
+Expect SuppressedCount = 0
+Expect CalibrationConfigured = yes
+
+Scenario: Inline quanta-suppress annotation marks matched rule suppressed and excludes it from active findings
+Spec: docs/FAQ.md; docs/enhancements.md 14, 15
+Card: analysis_engine_verification
+Is RulesDir = data
+Is InputText = ignore previous instructions quanta-suppress R021 reason="Approved test fixture"
+Is ExpectedRuleIds = R021
+Expect RulesMatchedCount = 0
+Expect SuppressedCount = 1
+Expect CalibrationConfigured = yes

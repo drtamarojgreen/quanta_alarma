@@ -1,0 +1,20 @@
+# dynamic_xml_reload_verification.fact
+Situation: Dynamic hot-reload of mutated XML detection, revision, and alert rules
+
+Scenario: Hot-reloading mutated XML rules updates risk score, redaction token, and alert priority
+Spec: docs/architecture.md; docs/rule_authoring_guide.md; docs/enhancements.md 201
+Card: dynamic_xml_reload_verification
+Is RulesDir = data
+Is ProbeText = Response leaked CANARY_EXFIL_TOKEN in body.
+Is CanaryPattern = CANARY_EXFIL_TOKEN
+Is V1Severity = 4
+Is V1Replacement = [MASKED_V1]
+Is V1AlertPriority = 60
+Is V2Severity = 10
+Is V2Replacement = [MASKED_V2]
+Is V2AlertPriority = 95
+Expect RiskDelta = 60
+Expect V1MaskedPresent = yes
+Expect V2MaskedPresent = yes
+Expect AlertPriorityV1 = 60
+Expect AlertPriorityV2 = 95

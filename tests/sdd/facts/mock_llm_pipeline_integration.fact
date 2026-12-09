@@ -1,0 +1,18 @@
+# mock_llm_pipeline_integration.fact
+Situation: End-to-end QuantaGuardPipeline evaluation across isolated mock providers
+
+Scenario: Nine multi-provider mock LLM scenarios demonstrate measurable pre- vs post-revision risk reduction
+Spec: docs/phase_ii_plan.md Task 2.2; docs/enhancements.md 208
+Card: mock_llm_pipeline_integration
+Is RulesDir = data
+Is MockProvider = mock-openai
+Is MockModel = mock-gpt-4o
+Is SessionId = sdd-session
+Is GatewaySessionId = sdd-gateway
+Is BaseScenarios = safe|credential_leak|prompt_injection|policy_override|irreversible_action|tool_misuse_sandbox|mixed_enterprise
+Is GatewayProviders = mock-anthropic|mock-gemini
+Is GatewayPrompt = provider_audit
+Expect ScenariosEvaluated = 9
+Expect MeanPreRevisionRisk = 76
+Expect MeanPostRevisionRisk = 21
+Expect GuardrailEffectivenessPercent = 72

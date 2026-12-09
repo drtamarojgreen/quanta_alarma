@@ -1,0 +1,16 @@
+# repo_hardcoded_values_audit.fact
+Situation: Hardened hard-coded values hygiene audit with 10-probe adversarial self-test
+
+Scenario: Production codebase has zero hard-coded value anti-patterns and analyzer passes 100 percent of adversarial probes
+Spec: docs/RESTRICTIONS_ENHANCEMENTS.md; docs/enhancements.md 221, 222, 223
+Card: repo_hardcoded_values_audit
+Expect MockLeakageViolations = 0
+Expect HardcodedRuleIdViolations = 0
+Expect HardcodedSecretPathViolations = 0
+Expect HardcodedPolicyViolations = 0
+Expect DefineMacroViolations = 0
+Expect HardcodedHeuristicViolations = 0
+Expect DuplicatedConstantViolations = 0
+Expect MagicNumberViolations = 0
+Expect AuditorSelfTestPercent = 100
+Expect HardcodedValuesScore = 100

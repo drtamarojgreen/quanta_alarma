@@ -1,6 +1,6 @@
-# Future Enhancements for QuantaAlarma
+# Enhancements & Delivery Tracker for QuantaAlarma (`v2.0.0`)
 
-This document outlines potential future enhancements for QuantaAlarma that can be implemented without adding any new third-party libraries or frameworks. Each item should rely on the existing runtime, standard library features, current project conventions, configuration files, documentation, tests, and lightweight scripts already available in the repository.
+This document tracks the core dependency-free enhancements (Items 1-200) and delivered platform capabilities (Items 201-225) implemented using only standard C++17 libraries, declarative XML stores, and SDD empirical verification.
 
 ## Core Detection and Analysis
 
@@ -217,12 +217,42 @@ This document outlines potential future enhancements for QuantaAlarma that can b
 199. **Adoption roadmap:** Add a staged plan for enabling checks across a team.
 200. **Enhancement tracking table:** Add a lightweight table for status, owner, and target release of accepted enhancements.
 
+## Delivered Platform Enhancements (`v1.2.0`–`v2.0.0`, Items 201-225)
+
+201. **Pure C++17 XML DOM Parser & Schema Validator (`XmlParser`, `XmlRuleLoader`):** Zero-dependency XML parsing, validation, hot-reload, and deterministic FNV-1a rule bundle checksumming.
+202. **Declarative XML Detection Rules & `<calibration>` (`data/detection_rules.xml`):** 31 detection rules with externalized XML confidence calibration (`max_length_boost`, `length_divisor`, `early_window_chars`, `early_position_boost`) and pure statistical match-length density fallback.
+203. **Declarative XML Response Revision (`data/revision_rules.xml`, `ResponseReviser`):** 21 priority-ordered `block`, `redact`, `replace`, and `annotate` transformations with verified idempotency.
+204. **Declarative XML Tiered Alerting (`data/alert_rules.xml`, `AlertingSystem`):** 11 alert channels across `LOW`, `MEDIUM`, `HIGH`, and `CRITICAL` tiers with template interpolation.
+205. **Declarative XML Scoring Rules (`data/scoring_rules.xml`, `RiskScorer`):** 10 baseline category/rule weights and severity bonuses persisted in XML and editable live in the TUI.
+206. **Declarative XML Policy Profiles (`data/profiles.xml`):** 6 reusable policy profiles (`default`, `strict`, `safe`, `quiet`, `verbose`, `baseline`) eliminating hard-coded profile branches and rule overrides from C++.
+207. **Multi-Domain Quality-Control Governance:** Full detection, revision, and alert coverage across code reviews, writing quality, decision making, honesty, and ethics.
+208. **Clean Guardrail Pipeline & Isolated Test Mocks:** Production `ILlmService`, `LocalPayloadLlmService`, `LlmProviderGateway`, and `QuantaGuardPipeline` with zero mock leakage; all mocks isolated in `tests/mocks/`.
+209. **Autonomous Process Supervision (`AutonomousProcessManager`):** Multi-process tick execution, quarantine controls, lifecycle audit log, and per-process rule scopes.
+210. **8-Tab Linux Terminal TUI (`quanta_alarma_tui` / `quanta_alarma --tui`):** Native POSIX `termios`/ANSI terminal UI with scripted automation (`--script`), `--no-color`, and centralized `quanta::ansi` styling.
+211. **Live TUI Scoring Workbench & Score Breakdown (`[4] Scoring`, `[5] Scores`):** Interactive review, edit, add, toggle, XML save, and immediate risk recalculation.
+212. **Interactive Rule Application Selector (`[3] Rules`):** Per-rule and per-process enable/disable controls across detection, revision, alert, and scoring rules.
+213. **TUI Macro Recording, XML Save/Load & Playback (`[7] Workspace`):** Deterministic macro capture, XML persistence, and replay via `TuiWorkspaceStore`.
+214. **TUI Project Persistence & Annotations (`[7] Workspace`):** Full XML save/load of process state, rule selections, scoring rules, and analyst annotations.
+215. **Static Artifact Audit CLI (`quanta_alarma_audit check`):** Recursive validation and scoring of JSON (strict RFC 8259), XML, and text artifacts combined with XML governance rules.
+216. **Two-Directory Violation Comparison CLI (`quanta_alarma_audit compare`):** Deterministic `NEW` / `RESOLVED` / `UNCHANGED` violation diffing with `text`, `json`, `md`, and `csv` reports and `--fail-on-regression`.
+217. **TUI Side-by-Side Directory Comparison (`[8] Compare`, `--compare-dirs`):** Aligned Left (Baseline) / Right (Candidate) panes, format filter cycling (`F`), directory swap (`X`), live refresh (`D`), and report export (`:compare-export`).
+218. **Pure C++17 LCS Line-Diff Engine (`ArtifactDiff`):** Longest-Common-Subsequence line alignment and unified `.diff` hunk generator with zero external dependencies.
+219. **Interactive TUI Content Diffing (`[8] Compare` Diff Modes):** Toggle `VIOLATIONS`, `SIDE_BY_SIDE_DIFF`, and `UNIFIED_DIFF` (`d`), filter to changes-only hunks (`C`), scroll vertically (`{`/`}`), and export `.diff` patches (`:compare-diff-export`).
+220. **Honest 7-Dimension Repository Quality SDD Audit (`RepoQualityAuditor`):** Empirical auditing across Structural Safety (20%), Hard-Coded Values (15%), Maintainability (15%), Error Resilience (15%), Test & SDD Rigor (15%), Docs & Hygiene (10%), and Determinism/Perf (10%).
+221. **Hardened Hard-Coded Values SDD Analyzer (`RepoHardcodedAuditor`):** Detects mock leakage, hard-coded rule IDs, hardcoded secrets/paths/sentinel dates, policy branches, `#define` numeric macros, disguised `constexpr` heuristics, cross-file duplicated constants, and inline magic numbers.
+222. **10-Probe Adversarial Auditor Self-Test:** Verifies `RepoHardcodedAuditor` catches every prohibited anti-pattern on synthetic probes (`repo_hardcoded_auditor_self_test_percent = 100`) on every SDD run.
+223. **Centralized Canonical Constants:** Single-source `DEFAULT_RULES_DIR`, `PERCENT_MAX`, `PERCENT_SCALE` (`include/analysis/AnalysisEngine.h`) and `quanta::ansi::*` (`include/app/TerminalTui.h`) with zero cross-file duplication.
+224. **Automated Stale-Documentation Gate:** SDD doc hygiene check rejecting removed CLI flags, obsolete future-enhancement claims, and unfinished markers in `docs/*.md`.
+225. **Phase IV Forward Backlog:** Live stdio/socket `ILlmService` adapters, SARIF 2.1.0 report export, `--watch` continuous directory auditing, and signed XML rule bundle manifests.
+
 ### Enhancement Tracking Table (Item 200)
 
-| Functional Block | Implementation Depth | SDD Evidence |
-| --- | --- | --- |
-| **Rule Engine** (1-40) | Multi-factor confidence, Exhaustive metadata, Deprecation logic | `make engine_test` |
-| **Configuration** (41-80) | FNV-1a deterministic checksums, Two-pass override logic | `quanta_alarma --dry-run` |
-| **CLI & Audit** (81-120) | Dynamic metrics, Structural system auditor (--validate-system) | `quanta_alarma --validate-system` |
-| **Reporting** (121-160) | Universal JSON/CSV escaping, Deterministic ordering, Filtering | `quanta_alarma --format json` |
-| **Documentation** (161-200)| Architecture Overview, Authoring Guides, SDD Dual-Ledger | `ls docs/*.md` |
+| Functional Block | Status & Release | Implementation Depth | SDD & Test Evidence |
+| --- | --- | --- | --- |
+| **Rule Engine & Calibration** (1-40, 201-207) | Delivered (`v1.2`–`v2.0`) | 5 XML stores, `<calibration>`, 31 detection / 21 revision / 11 alert / 10 scoring rules, 5 QC domains | `make test` (`engine_test`, `qc_test`), `make sdd` |
+| **Configuration & Profiles** (41-80, 206) | Delivered (`v1.1`–`v1.8`) | XML `profiles.xml`, FNV-1a checksums, two-pass CLI precedence, `--validate-system` | `quanta_alarma --dry-run`, `quanta_alarma --validate-system` |
+| **CLI, Guardrail Pipeline & Audit** (81-120, 208, 215-216) | Delivered (`v1.1`–`v1.9`) | `quanta_alarma` + `quanta_alarma_audit` (`check` / `compare` JSON/XML/text), isolated `tests/mocks/` | `artifact_test`, `bdd_test`, `make sdd` |
+| **Reporting & Diff Engine** (121-160, 218-219) | Delivered (`v1.1`–`v1.9.2`) | Escaped JSON/CSV/MD/text reports, pure C++17 LCS side-by-side & unified `.diff` export | `artifact_test`, `tui_test`, `make sdd` |
+| **8-Tab Linux Terminal TUI** (209-214, 217, 219) | Delivered (`v1.4`–`v1.9.2`) | Procs, Alerts, Rules, Scoring, Scores, Events, Macros/Projects Workspace, Side-by-Side Compare + Diff | `tui_test`, `bdd_test`, `make sdd` |
+| **Hardened SDD & Docs** (161-200, 220-224) | Delivered (`v1.7`–`v2.0`) | Process-isolated 19-card C++ SDD suite (22 scenarios, 25-check harness selftest), 7-dimension quality scorecard (`100/100` Grade `A+`), 10-probe adversarial self-test | `make sdd` (`sorrel_test tests/sdd/facts/*.fact`) |
+| **Phase IV Platform Extensions** (225) | Planned (`v2.1+`) | Live external `ILlmService` adapters, SARIF 2.1.0 export, `--watch` mode, signed XML bundles | Tracked in [docs/plan.md](plan.md) |

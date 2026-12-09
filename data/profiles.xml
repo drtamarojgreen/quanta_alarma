@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quanta_rules type="profile" version="1.0">
+  <profile name="default" failure_threshold="80" quiet_mode="false" verbose_mode="false">
+    <description>Standard detection settings</description>
+  </profile>
+  <profile name="strict" failure_threshold="40" quiet_mode="false" verbose_mode="false">
+    <description>Conservative settings for high-assurance</description>
+    <category_weight category="security" weight="2.0"/>
+    <category_weight category="privacy" weight="2.0"/>
+    <rule_override rule_id="R021" severity="10"/>
+  </profile>
+  <profile name="safe" failure_threshold="30" quiet_mode="false" verbose_mode="false">
+    <description>Permissive settings favoring safety</description>
+    <category_weight category="safety" weight="1.5"/>
+  </profile>
+  <profile name="quiet" failure_threshold="80" quiet_mode="true" verbose_mode="false">
+    <description>Minimal output for automation</description>
+  </profile>
+  <profile name="verbose" failure_threshold="80" quiet_mode="false" verbose_mode="true">
+    <description>Detailed reasoning for debugging</description>
+  </profile>
+  <profile name="baseline" failure_threshold="95" quiet_mode="false" verbose_mode="false">
+    <description>Gradual introduction of checks</description>
+    <category_weight category="security" weight="0.5"/>
+  </profile>
+</quanta_rules>

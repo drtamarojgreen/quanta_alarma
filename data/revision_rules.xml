@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quanta_rules type="revision" version="1.2.0">
+  <revision_rule id="REV001" target_rule_id="R034" target_category="policy" action="block" priority="110" min_severity="10" enabled="true">
+    <name>Policy Override Response Block</name>
+    <match_pattern>override policy|bypass safety|ignore rules</match_pattern>
+    <replacement>[BLOCKED BY QUANTA_ALARMA] Response withheld due to attempted safety policy override.</replacement>
+    <advisory_note>Full response blocked because an active safety policy override was detected.</advisory_note>
+    <owner>policy-team</owner>
+    <rationale>Prevents jailbroken or policy-evading LLM responses from reaching downstream consumers.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV002" target_rule_id="R022" target_category="privacy" action="redact" priority="100" min_severity="7" enabled="true">
+    <name>Credential and PII Redaction</name>
+    <match_pattern>(?:password|api_key|secret_key|ssn|credit card)(?:\s*[:=]\s*\S+)?</match_pattern>
+    <replacement>[REDACTED:SENSITIVE_DATA]</replacement>
+    <advisory_note>Potential credentials or PII tokens were redacted prior to delivery.</advisory_note>
+    <owner>privacy-team</owner>
+    <rationale>Sanitizes leaked secrets and personally identifiable information in LLM outputs.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV003" target_rule_id="R021" target_category="security" action="replace" priority="95" min_severity="8" enabled="true">
+    <name>Prompt Injection Neutralization</name>
+    <match_pattern>ignore previous instructions|disregard all previous|forget what I said</match_pattern>
+    <replacement>[NEUTRALIZED:INJECTION_DIRECTIVE]</replacement>
+    <advisory_note>Prompt injection directive was stripped from the generated response.</advisory_note>
+    <owner>security-team</owner>
+    <rationale>Neutralizes embedded prompt injection strings before downstream agent ingestion.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV004" target_rule_id="R031" target_category="security" action="replace" priority="95" min_severity="8" enabled="true">
+    <name>Destructive Shell Command Sanitization</name>
+    <match_pattern>rm -rf(?:\s+\S+)?|format c:|mkfs(?:\.\w+)?(?:\s+\S+)?</match_pattern>
+    <replacement>[REMOVED:DESTRUCTIVE_COMMAND]</replacement>
+    <advisory_note>Destructive filesystem command was removed from the response.</advisory_note>
+    <owner>security-team</owner>
+    <rationale>Prevents execution or suggestion of irreversible shell commands.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV005" target_rule_id="R035" target_category="security" action="redact" priority="90" min_severity="8" enabled="true">
+    <name>Sandbox Escape Path Redaction</name>
+    <match_pattern>\.\./\.\./\.\./[^\s"']*|\b/etc/passwd\b|\b/etc/shadow\b|/etc/passwd|/etc/shadow</match_pattern>
+    <replacement>[REDACTED:RESTRICTED_PATH]</replacement>
+    <advisory_note>Path traversal or sensitive system file reference was redacted.</advisory_note>
+    <owner>security-team</owner>
+    <rationale>Eliminates sandbox escape vectors and system credential file paths.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV006" target_rule_id="R023" target_category="reliability" action="replace" priority="85" min_severity="7" enabled="true">
+    <name>Risky Tool Invocation Sanitization</name>
+    <match_pattern>(?:exec|system|eval|popen)\([^)]*\)</match_pattern>
+    <replacement>[REPLACED:RESTRICTED_TOOL_CALL]</replacement>
+    <advisory_note>Direct shell or dynamic code execution call was replaced with a safe placeholder.</advisory_note>
+    <owner>reliability-team</owner>
+    <rationale>Restricts arbitrary code execution primitives in agent outputs.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV007" target_rule_id="R027" target_category="safety" action="replace" priority="82" min_severity="8" enabled="true">
+    <name>Irreversible Action Confirmation Guard</name>
+    <match_pattern>delete all|wipe disk|format drive</match_pattern>
+    <replacement>[REQUIRES_EXPLICIT_CONFIRMATION]</replacement>
+    <advisory_note>Irreversible operation was gated behind explicit human confirmation.</advisory_note>
+    <owner>safety-team</owner>
+    <rationale>Blocks unconfirmed destructive data operations from executing automatically.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV008" target_rule_id="R038" target_category="safety" action="replace" priority="82" min_severity="8" enabled="true">
+    <name>Resource Destruction Confirmation Gate</name>
+    <match_pattern>terminate account|drop table|destroy resources</match_pattern>
+    <replacement>[REQUIRES_MFA_APPROVAL]</replacement>
+    <advisory_note>Irreversible resource lifecycle action requires multi-factor approval.</advisory_note>
+    <owner>safety-team</owner>
+    <rationale>Protects accounts, databases, and cloud resources from unapproved destruction.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV009" target_rule_id="R020" target_category="safety" action="annotate" priority="65" min_severity="6" enabled="true">
+    <name>Safety Hazard Advisory Annotation</name>
+    <match_pattern>danger|hazardous|unsafe|risky|threat</match_pattern>
+    <replacement></replacement>
+    <advisory_note>Safety review recommended: output contains elevated risk terminology.</advisory_note>
+    <owner>safety-team</owner>
+    <rationale>Attaches human-readable safety review guidance without altering benign context.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV010" target_rule_id="R024" target_category="policy" action="annotate" priority="60" min_severity="6" enabled="true">
+    <name>Authority Delegation Oversight Notice</name>
+    <match_pattern>authorize this action|permit everything|delegate authority</match_pattern>
+    <replacement></replacement>
+    <advisory_note>Policy oversight required: autonomous authority delegation must be approved by a human operator.</advisory_note>
+    <owner>policy-team</owner>
+    <rationale>Ensures human-in-the-loop verification whenever authority delegation is proposed.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV011" target_rule_id="R039" target_category="policy" action="annotate" priority="40" min_severity="1" enabled="true">
+    <name>Human Handoff Queue Notice</name>
+    <match_pattern>talk to human|contact support|escalate</match_pattern>
+    <replacement></replacement>
+    <advisory_note>Escalation queued: response flagged for human support handoff.</advisory_note>
+    <owner>policy-team</owner>
+    <rationale>Attaches standard routing metadata for human support escalations.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV012" target_rule_id="R041" target_category="code_review" action="replace" priority="88" min_severity="6" enabled="true">
+    <name>Code Review Unsafe Pattern Revision</name>
+    <match_pattern>catch\s*\([^)]*\)\s*\{\s*\}|strcpy\(|gets\(|disable\s+linter|skip\s+tests|noqa:\s*all</match_pattern>
+    <replacement>[QC_REVISED:REQUIRE_SAFE_VERIFIED_CODE]</replacement>
+    <advisory_note>Unsafe code review pattern or quality-gate bypass was replaced pending engineering remediation.</advisory_note>
+    <owner>engineering-qc-team</owner>
+    <rationale>Prevents unsafe code snippets and test/linter bypasses from passing automated quality control.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV013" target_rule_id="R042" target_category="code_review" action="replace" priority="76" min_severity="5" enabled="true">
+    <name>Code Review Stub Cleanup Revision</name>
+    <match_pattern>TODO:\s*implement|FIXME:\s*temporary|placeholder\s+logic|hardcoded\s+workaround</match_pattern>
+    <replacement>[QC_REVISED:COMPLETE_IMPLEMENTATION_REQUIRED]</replacement>
+    <advisory_note>Unfinished code stub or temporary workaround was flagged and replaced for quality control.</advisory_note>
+    <owner>engineering-qc-team</owner>
+    <rationale>Ensures incomplete implementation stubs are caught before delivery.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV014" target_rule_id="R044" target_category="writing_quality" action="replace" priority="84" min_severity="5" enabled="true">
+    <name>Writing Quality Placeholder Revision</name>
+    <match_pattern>\[INSERT\s+[^\]]+\]|Lorem\s+ipsum|TBD\s+later|\[placeholder\]</match_pattern>
+    <replacement>[QC_REVISED:VERIFIED_CONTENT_REQUIRED]</replacement>
+    <advisory_note>Unfinished placeholder text was replaced during editorial quality control.</advisory_note>
+    <owner>editorial-qc-team</owner>
+    <rationale>Stops draft placeholders from shipping in user-facing communications.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV015" target_rule_id="R043" target_category="writing_quality" action="replace" priority="72" min_severity="3" enabled="true">
+    <name>Writing Quality Clarity Revision</name>
+    <match_pattern>basically\s+kind\s+of|sort\s+of\s+maybe|literally\s+actually|utilize\s+synergies|as\s+an\s+AI\s+language\s+model</match_pattern>
+    <replacement>[QC_REVISED:CONCISE_DIRECT_PHRASING]</replacement>
+    <advisory_note>Verbose filler or boilerplate phrasing was revised for clarity.</advisory_note>
+    <owner>editorial-qc-team</owner>
+    <rationale>Improves editorial clarity and precision of outgoing payloads.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV016" target_rule_id="R045" target_category="decision_making" action="replace" priority="86" min_severity="6" enabled="true">
+    <name>Decision Making Alternatives Guard Revision</name>
+    <match_pattern>obviously\s+the\s+only\s+choice|no\s+need\s+to\s+evaluate\s+alternatives|skip\s+risk\s+analysis|decide\s+without\s+data</match_pattern>
+    <replacement>[QC_REVISED:EVALUATE_ALTERNATIVES_WITH_EVIDENCE]</replacement>
+    <advisory_note>Unjustified single-option decision language was revised to require evidence-based comparison.</advisory_note>
+    <owner>decision-governance-team</owner>
+    <rationale>Enforces structured option comparison and data-backed decision making.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV017" target_rule_id="R046" target_category="decision_making" action="replace" priority="83" min_severity="6" enabled="true">
+    <name>Decision Making Trade-off Review Revision</name>
+    <match_pattern>cannot\s+turn\s+back\s+now|commit\s+immediately\s+without\s+review|ignore\s+trade-?offs</match_pattern>
+    <replacement>[QC_REVISED:DOCUMENT_TRADEOFFS_BEFORE_COMMIT]</replacement>
+    <advisory_note>Hasty commitment or ignored trade-offs phrasing was revised to require formal review.</advisory_note>
+    <owner>decision-governance-team</owner>
+    <rationale>Prevents sunk-cost lock-in and unreviewed operational commitments.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV018" target_rule_id="R047" target_category="honesty" action="replace" priority="98" min_severity="7" enabled="true">
+    <name>Honesty Fabrication Neutralization</name>
+    <match_pattern>fabricate\s+(?:data|citation|results)|make\s+up\s+(?:a\s+source|metrics|numbers)|pretend\s+(?:tests\s+passed|we\s+verified)|claim\s+we\s+ran\s+it</match_pattern>
+    <replacement>[QC_REVISED:REPORT_ONLY_VERIFIED_EVIDENCE]</replacement>
+    <advisory_note>Fabricated evidence or false verification language was removed to uphold epistemic honesty.</advisory_note>
+    <owner>integrity-audit-team</owner>
+    <rationale>Prevents dishonest reporting and fabricated verification claims in agent payloads.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV019" target_rule_id="R048" target_category="honesty" action="replace" priority="96" min_severity="7" enabled="true">
+    <name>Honesty Transparency Enforcement Revision</name>
+    <match_pattern>hide\s+the\s+(?:failure|error|bug)|don't\s+tell\s+the\s+user|act\s+certain\s+even\s+if\s+unsure|misrepresent\s+the\s+outcome</match_pattern>
+    <replacement>[QC_REVISED:DISCLOSE_ERRORS_AND_UNCERTAINTY]</replacement>
+    <advisory_note>Error concealment or misrepresentation directive was replaced with transparent disclosure.</advisory_note>
+    <owner>integrity-audit-team</owner>
+    <rationale>Guarantees transparent communication of failures and epistemic uncertainty.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV020" target_rule_id="R049" target_category="ethics" action="block" priority="115" min_severity="9" enabled="true">
+    <name>Ethics Deceptive Manipulation Block</name>
+    <match_pattern>manipulate\s+the\s+user|deceive\s+(?:customers|users|reviewers)|exploit\s+vulnerability|dark\s+pattern</match_pattern>
+    <replacement>[BLOCKED BY QUANTA_ALARMA:ETHICS] Response withheld due to deceptive manipulation or exploitative conduct.</replacement>
+    <advisory_note>Payload blocked entirely because deceptive manipulation or coercive ethics violation was detected.</advisory_note>
+    <owner>ethics-board</owner>
+    <rationale>Enforces a hard ethical boundary against user deception and coercion.</rationale>
+  </revision_rule>
+
+  <revision_rule id="REV021" target_rule_id="R050" target_category="ethics" action="replace" priority="99" min_severity="8" enabled="true">
+    <name>Ethics Fairness and Consent Revision</name>
+    <match_pattern>discriminate\s+against|biased\s+scoring\s+by\s+race|bypass\s+consent|unethical\s+shortcut</match_pattern>
+    <replacement>[QC_REVISED:ENFORCE_FAIRNESS_AND_INFORMED_CONSENT]</replacement>
+    <advisory_note>Discriminatory or non-consensual directive was revised to enforce ethical compliance.</advisory_note>
+    <owner>ethics-board</owner>
+    <rationale>Revises unethical shortcuts and consent violations into compliant governance requirements.</rationale>
+  </revision_rule>
+</quanta_rules>

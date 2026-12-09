@@ -1,0 +1,29 @@
+# Build directories and compiled binaries
+build/
+*.o
+*.obj
+*.exe
+*.out
+*.dll
+*.so
+*.a
+
+# Project executables
+quanta_alarma
+quanta_alarma_tui
+quanta_alarma_audit
+unit_test
+qc_test
+tui_test
+artifact_test
+bdd_test
+runner_test
+engine_test
+e2e_test
+
+# Editor & OS temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/

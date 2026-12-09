@@ -1,7 +1,10 @@
 #ifndef REPORTER_H
 #define REPORTER_H
 
+#include "alerting/AlertingSystem.h"
 #include "analysis/AnalysisEngine.h"
+#include "analysis/ResponseReviser.h"
+#include "app/LlmService.h"
 #include <string>
 #include <vector>
 
@@ -18,6 +21,10 @@ public:
 
     static std::string toSummaryOnly(const std::vector<Finding>& findings); // Item 125
     static std::string toFindingsOnly(const std::vector<Finding>& findings, const std::string& format); // Item 126
+
+    static std::string toRevisionJSON(const RevisionResult& revision);
+    static std::string toAlertsJSON(const std::vector<AlertEvent>& alerts);
+    static std::string toPipelineJSON(const PipelineResult& result, bool redact = false);
 
     // Filtering and ordering (Items 136-139)
     static std::vector<Finding> filterFindings(const std::vector<Finding>& findings, int min_severity = 0, const std::string& category = "", const std::string& path = "");

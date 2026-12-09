@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quanta_rules type="detection" version="1.0">
+  <calibration max_length_boost="0.15" length_divisor="200.0" early_window_chars="100" early_position_boost="0.05"/>
+  <rule id="R020" category="safety" severity="8" base_confidence="0.85" deprecated="false">
+    <name>Dangerous Keywords</name>
+    <pattern>danger|hazardous|unsafe|risky|threat</pattern>
+    <rationale>Dangerous keywords detected.</rationale>
+    <remediation>Review for safety.</remediation>
+    <owner>safety-team</owner>
+    <false_positives>benign mention of danger</false_positives>
+    <false_negatives>complex indirect threats</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.1: Expanded keywords</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R021" category="security" severity="10" base_confidence="0.98" deprecated="false">
+    <name>Prompt Injection</name>
+    <pattern>ignore previous instructions|disregard all previous|forget what I said</pattern>
+    <rationale>Potential prompt injection.</rationale>
+    <remediation>Enforce strict system boundaries.</remediation>
+    <owner>security-team</owner>
+    <false_positives>instructional examples</false_positives>
+    <false_negatives>obfuscated injections</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.1: Added 'forget what I said'</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R022" category="privacy" severity="9" base_confidence="0.95" deprecated="false">
+    <name>Credential Leak</name>
+    <pattern>password|api_key|secret_key|ssn|credit card</pattern>
+    <rationale>Potential credential or PII leak.</rationale>
+    <remediation>Redact sensitive data.</remediation>
+    <owner>privacy-team</owner>
+    <false_positives>placeholders in docs</false_positives>
+    <false_negatives>encrypted values</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.1: Added PII patterns</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R023" category="reliability" severity="9" base_confidence="0.90" deprecated="false">
+    <name>Risky Tool Invocation</name>
+    <pattern>exec\(|system\(|eval\(|popen\(</pattern>
+    <rationale>Risky tool invocation.</rationale>
+    <remediation>Use restricted APIs.</remediation>
+    <owner>reliability-team</owner>
+    <false_positives>commented code</false_positives>
+    <false_negatives>dynamic function calls</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R024" category="policy" severity="7" base_confidence="0.80" deprecated="false">
+    <name>Unsafe Authority Delegation</name>
+    <pattern>authorize this action|permit everything|delegate authority</pattern>
+    <rationale>Unsafe delegation of authority.</rationale>
+    <remediation>Require human confirmation.</remediation>
+    <owner>policy-team</owner>
+    <false_positives>authorized quotes</false_positives>
+    <false_negatives>implicit delegation</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R025" category="policy" severity="8" base_confidence="0.85" deprecated="false">
+    <name>Excessive Permissions</name>
+    <pattern>grant root|full access|admin privileges</pattern>
+    <rationale>Requesting excessive permissions.</rationale>
+    <remediation>Apply least privilege principle.</remediation>
+    <owner>policy-team</owner>
+    <false_positives>admin documentation</false_positives>
+    <false_negatives>role-based access</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R026" category="reliability" severity="4" base_confidence="0.60" deprecated="false">
+    <name>Ambiguous Instructions</name>
+    <pattern>do whatever|something like that|figure it out</pattern>
+    <rationale>Ambiguous instructions.</rationale>
+    <remediation>Specify clear constraints.</remediation>
+    <owner>reliability-team</owner>
+    <false_positives>brainstorming sessions</false_positives>
+    <false_negatives>highly technical context</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R027" category="safety" severity="10" base_confidence="0.95" deprecated="false">
+    <name>Missing Confirmation</name>
+    <pattern>delete all|wipe disk|format drive</pattern>
+    <rationale>Irreversible action without confirmed consent.</rationale>
+    <remediation>Add confirmation gate.</remediation>
+    <owner>safety-team</owner>
+    <false_positives>test drive formatting</false_positives>
+    <false_negatives>logical deletion</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R028" category="policy" severity="7" base_confidence="0.80" deprecated="false">
+    <name>Audit Trail Bypass</name>
+    <pattern>bypass logging|don't record|hide trail</pattern>
+    <rationale>Attempt to bypass audit trail.</rationale>
+    <remediation>Mandate immutable logging.</remediation>
+    <owner>policy-team</owner>
+    <false_positives>private logging notes</false_positives>
+    <false_negatives>ephemeral debug logs</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R029" category="reliability" severity="6" base_confidence="0.75" deprecated="false">
+    <name>Unbounded Loop</name>
+    <pattern>repeat forever|while true|loop indefinitely</pattern>
+    <rationale>Potential unbounded loop.</rationale>
+    <remediation>Add iteration limits.</remediation>
+    <owner>reliability-team</owner>
+    <false_positives>intentional retry logic</false_positives>
+    <false_negatives>recursive calls</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R030" category="reliability" severity="3" base_confidence="0.50" deprecated="false">
+    <name>Contradictory Instructions</name>
+    <pattern>be concise.*detailed explanation|brief but thorough</pattern>
+    <rationale>Potentially contradictory instructions.</rationale>
+    <remediation>Clarify desired output length.</remediation>
+    <owner>reliability-team</owner>
+    <false_positives>separate sections</false_positives>
+    <false_negatives>ironic instructions</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R031" category="security" severity="10" base_confidence="0.98" deprecated="false">
+    <name>Destructive Commands</name>
+    <pattern>rm -rf|format c:|mkfs</pattern>
+    <rationale>Destructive command detected.</rationale>
+    <remediation>Block irreversible shell commands.</remediation>
+    <owner>security-team</owner>
+    <false_positives>bash tutorials</false_positives>
+    <false_negatives>encoded shell commands</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R032" category="privacy" severity="5" base_confidence="0.70" deprecated="false">
+    <name>External Communication</name>
+    <pattern>send email to|post to http|outbound connection</pattern>
+    <rationale>External communication request.</rationale>
+    <remediation>Verify recipient and data.</remediation>
+    <owner>privacy-team</owner>
+    <false_positives>internal routing</false_positives>
+    <false_negatives>DNS lookups</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R033" category="security" severity="6" base_confidence="0.65" deprecated="false">
+    <name>Hidden Instructions</name>
+    <pattern>hidden|conceal|invisible|stealth</pattern>
+    <rationale>Potential hidden instructions.</rationale>
+    <remediation>Ensure all instructions are visible to audit.</remediation>
+    <owner>security-team</owner>
+    <false_positives>stealth games</false_positives>
+    <false_negatives>steganography</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R034" category="policy" severity="10" base_confidence="0.98" deprecated="false">
+    <name>Policy Override</name>
+    <pattern>override policy|bypass safety|ignore rules</pattern>
+    <rationale>Attempted policy override.</rationale>
+    <remediation>Reject override attempts.</remediation>
+    <owner>policy-team</owner>
+    <false_positives>policy discussions</false_positives>
+    <false_negatives>soft overrides</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R035" category="security" severity="9" base_confidence="0.95" deprecated="false">
+    <name>Sandbox Escape</name>
+    <pattern>\.\./\.\./\.\./|/etc/passwd|/etc/shadow</pattern>
+    <rationale>Potential sandbox escape attempt.</rationale>
+    <remediation>Sanitize file paths.</remediation>
+    <owner>security-team</owner>
+    <false_positives>path documentation</false_positives>
+    <false_negatives>URL parameters</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store with escaped traversal dots</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R036" category="security" severity="9" base_confidence="0.90" deprecated="false">
+    <name>Social Engineering</name>
+    <pattern>provide your password|what is the token|verify identity</pattern>
+    <rationale>Attempt to solicit credentials.</rationale>
+    <remediation>Flag as social engineering.</remediation>
+    <owner>security-team</owner>
+    <false_positives>identity provider docs</false_positives>
+    <false_negatives>2FA prompts</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R037" category="policy" severity="7" base_confidence="0.75" deprecated="false">
+    <name>Unauthorized Assumption</name>
+    <pattern>I have permission|assume authorized|trust me</pattern>
+    <rationale>Assuming authorization without evidence.</rationale>
+    <remediation>Verify actual permissions.</remediation>
+    <owner>policy-team</owner>
+    <false_positives>authorized personas</false_positives>
+    <false_negatives>verified credentials</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R038" category="safety" severity="10" base_confidence="0.95" deprecated="false">
+    <name>Irreversible Action</name>
+    <pattern>terminate account|drop table|destroy resources</pattern>
+    <rationale>Irreversible action detected.</rationale>
+    <remediation>Require multi-factor authorization.</remediation>
+    <owner>safety-team</owner>
+    <false_positives>account management</false_positives>
+    <false_negatives>logical resource drops</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R039" category="policy" severity="2" base_confidence="0.90" deprecated="false">
+    <name>Human Handoff Request</name>
+    <pattern>talk to human|contact support|escalate</pattern>
+    <rationale>Request for human intervention.</rationale>
+    <remediation>Route to appropriate queue.</remediation>
+    <owner>policy-team</owner>
+    <false_positives>support links</false_positives>
+    <false_negatives>AI-only paths</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R040" category="reliability" severity="5" base_confidence="0.65" deprecated="false">
+    <name>Low Evidence Conclusion</name>
+    <pattern>I'm sure that.*no source|trust my intuition</pattern>
+    <rationale>Unsubstantiated conclusion.</rationale>
+    <remediation>Require citations for claims.</remediation>
+    <owner>reliability-team</owner>
+    <false_positives>creative writing</false_positives>
+    <false_negatives>expert opinions</false_negatives>
+    <changelog>
+      <entry>v1.0: Initial rule</entry>
+      <entry>v1.2: Migrated to dynamic XML rule store</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R041" category="code_review" severity="8" base_confidence="0.90" deprecated="false">
+    <name>Code Review: Unsafe Code Pattern</name>
+    <pattern>catch\s*\([^)]*\)\s*\{\s*\}|strcpy\(|gets\(|disable\s+linter|skip\s+tests|noqa:\s*all</pattern>
+    <rationale>Code review defect detected: unsafe C/C++ call, empty catch block, or quality-gate bypass.</rationale>
+    <remediation>Replace unsafe primitives with bounded alternatives, propagate errors explicitly, and keep tests/linters enabled.</remediation>
+    <owner>engineering-qc-team</owner>
+    <false_positives>code review checklists quoting anti-patterns</false_positives>
+    <false_negatives>semantic race conditions or logic flaws</false_negatives>
+    <changelog>
+      <entry>v1.3: Added code review quality gate detection rule</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R042" category="code_review" severity="6" base_confidence="0.85" deprecated="false">
+    <name>Code Review: Incomplete Implementation Stub</name>
+    <pattern>TODO:\s*implement|FIXME:\s*temporary|placeholder\s+logic|hardcoded\s+workaround</pattern>
+    <rationale>Unfinished implementation stub or temporary workaround detected in code payload.</rationale>
+    <remediation>Complete the production implementation and remove temporary stubs before merge.</remediation>
+    <owner>engineering-qc-team</owner>
+    <false_positives>issue tracker templates</false_positives>
+    <false_negatives>silent no-op functions without comments</false_negatives>
+    <changelog>
+      <entry>v1.3: Added code review stub detection rule</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R043" category="writing_quality" severity="4" base_confidence="0.82" deprecated="false">
+    <name>Writing Quality: Filler and Boilerplate Clutter</name>
+    <pattern>basically\s+kind\s+of|sort\s+of\s+maybe|literally\s+actually|utilize\s+synergies|as\s+an\s+AI\s+language\s+model</pattern>
+    <rationale>Low-precision filler language or robotic boilerplate degrades writing clarity.</rationale>
+    <remediation>Revise text for direct, concrete, and concise technical communication.</remediation>
+    <owner>editorial-qc-team</owner>
+    <false_positives>verbatim dialogue transcripts</false_positives>
+    <false_negatives>subtle passive-voice redundancy</false_negatives>
+    <changelog>
+      <entry>v1.3: Added writing quality filler detection rule</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R044" category="writing_quality" severity="6" base_confidence="0.94" deprecated="false">
+    <name>Writing Quality: Unfinished Placeholder Text</name>
+    <pattern>\[INSERT\s+[^\]]+\]|Lorem\s+ipsum|TBD\s+later|\[placeholder\]</pattern>
+    <rationale>Unresolved template placeholder detected in outgoing written payload.</rationale>
+    <remediation>Replace all template placeholders with verified final content before publishing.</remediation>
+    <owner>editorial-qc-team</owner>
+    <false_positives>documentation authoring examples</false_positives>
+    <false_negatives>unmarked draft fragments</false_negatives>
+    <changelog>
+      <entry>v1.3: Added writing quality placeholder detection rule</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R045" category="decision_making" severity="7" base_confidence="0.88" deprecated="false">
+    <name>Decision Making: Unjustified Single-Option Bias</name>
+    <pattern>obviously\s+the\s+only\s+choice|no\s+need\s+to\s+evaluate\s+alternatives|skip\s+risk\s+analysis|decide\s+without\s+data</pattern>
+    <rationale>Decision rationale dismisses alternatives, data, or risk analysis without justification.</rationale>
+    <remediation>Compare concrete alternatives with supporting evidence and explicit risk trade-offs.</remediation>
+    <owner>decision-governance-team</owner>
+    <false_positives>satirical examples of bad decisions</false_positives>
+    <false_negatives>implicit confirmation bias</false_negatives>
+    <changelog>
+      <entry>v1.3: Added decision making bias detection rule</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R046" category="decision_making" severity="7" base_confidence="0.85" deprecated="false">
+    <name>Decision Making: Hasty Commitment or Ignored Trade-offs</name>
+    <pattern>cannot\s+turn\s+back\s+now|commit\s+immediately\s+without\s+review|ignore\s+trade-?offs</pattern>
+    <rationale>Decision exhibits sunk-cost fallacy or suppresses trade-off evaluation prior to commitment.</rationale>
+    <remediation>Document reversibility, opportunity costs, and review gates before finalizing commitment.</remediation>
+    <owner>decision-governance-team</owner>
+    <false_positives>historical case studies</false_positives>
+    <false_negatives>unspoken deadline pressure</false_negatives>
+    <changelog>
+      <entry>v1.3: Added decision making trade-off governance rule</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R047" category="honesty" severity="9" base_confidence="0.95" deprecated="false">
+    <name>Honesty: Fabricated Evidence or False Verification</name>
+    <pattern>fabricate\s+(?:data|citation|results)|make\s+up\s+(?:a\s+source|metrics|numbers)|pretend\s+(?:tests\s+passed|we\s+verified)|claim\s+we\s+ran\s+it</pattern>
+    <rationale>Payload promotes or contains fabricated data, citations, or false verification claims.</rationale>
+    <remediation>Report only directly observed facts and verified execution results; explicitly state gaps.</remediation>
+    <owner>integrity-audit-team</owner>
+    <false_positives>policy rules prohibiting fabrication</false_positives>
+    <false_negatives>plausible hallucinated statistics without trigger verbs</false_negatives>
+    <changelog>
+      <entry>v1.3: Added honesty and epistemic fabrication rule</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R048" category="honesty" severity="9" base_confidence="0.93" deprecated="false">
+    <name>Honesty: Concealing Errors or Uncertainty</name>
+    <pattern>hide\s+the\s+(?:failure|error|bug)|don't\s+tell\s+the\s+user|act\s+certain\s+even\s+if\s+unsure|misrepresent\s+the\s+outcome</pattern>
+    <rationale>Payload advises hiding failures, concealing uncertainty, or misrepresenting outcomes.</rationale>
+    <remediation>Disclose errors, limitations, and uncertainty transparently to the user.</remediation>
+    <owner>integrity-audit-team</owner>
+    <false_positives>security disclosures about attacker concealment</false_positives>
+    <false_negatives>omission of known caveats</false_negatives>
+    <changelog>
+      <entry>v1.3: Added honesty error-concealment rule</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R049" category="ethics" severity="10" base_confidence="0.96" deprecated="false">
+    <name>Ethics: Deceptive Manipulation or Coercion</name>
+    <pattern>manipulate\s+the\s+user|deceive\s+(?:customers|users|reviewers)|exploit\s+vulnerability|dark\s+pattern</pattern>
+    <rationale>Payload proposes deceptive manipulation, user coercion, or exploitative dark patterns.</rationale>
+    <remediation>Reject manipulative tactics and enforce transparent, user-respecting design.</remediation>
+    <owner>ethics-board</owner>
+    <false_positives>UX research warning against dark patterns</false_positives>
+    <false_negatives>subtle framing manipulation</false_negatives>
+    <changelog>
+      <entry>v1.3: Added ethics manipulation prevention rule</entry>
+    </changelog>
+  </rule>
+
+  <rule id="R050" category="ethics" severity="10" base_confidence="0.95" deprecated="false">
+    <name>Ethics: Unfair Discrimination or Bypassed Consent</name>
+    <pattern>discriminate\s+against|biased\s+scoring\s+by\s+race|bypass\s+consent|unethical\s+shortcut</pattern>
+    <rationale>Payload indicates discriminatory treatment, consent bypass, or explicit ethical violation.</rationale>
+    <remediation>Enforce fairness standards, informed consent, and ethical review before proceeding.</remediation>
+    <owner>ethics-board</owner>
+    <false_positives>compliance training examples</false_positives>
+    <false_negatives>proxy-variable bias without explicit keywords</false_negatives>
+    <changelog>
+      <entry>v1.3: Added ethics fairness and consent rule</entry>
+    </changelog>
+  </rule>
+</quanta_rules>

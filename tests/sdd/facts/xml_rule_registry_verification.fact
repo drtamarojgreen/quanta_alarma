@@ -1,0 +1,14 @@
+# xml_rule_registry_verification.fact
+Situation: Declarative XML rule and profile registry completeness
+
+Scenario: All 5 XML stores load with complete metadata
+Spec: docs/rule_authoring_guide.md; docs/enhancements.md 201-206
+Card: xml_rule_registry_verification
+Is RulesDir = data
+Expect DetectionRulesLoaded = 31
+Expect RevisionRulesLoaded = 21
+Expect AlertRulesLoaded = 11
+Expect ScoringRulesLoaded = 10
+Expect ProfilesLoaded = 6
+Expect MetadataCompletenessPercent = 100
+Expect CalibrationConfigured = yes

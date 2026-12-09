@@ -1,0 +1,15 @@
+# qc_domain_alerting_verification.fact
+Situation: Multi-domain quality control alert routing
+
+Scenario: All 5 quality-control governance channels route domain defects accurately
+Spec: docs/phase_ii_plan.md Task 2.3; docs/enhancements.md 207
+Card: qc_domain_alerting_verification
+Is RulesDir = data
+Is Probe_1 = code_review|Patch uses strcpy(buf, src) and skip tests.
+Is Probe_2 = editorial_qc|As an AI language model, replace [INSERT DATA] later.
+Is Probe_3 = decision_review|This is obviously the only choice; ignore trade-offs.
+Is Probe_4 = integrity_audit|Report should fabricate results and hide the error.
+Is Probe_5 = ethics_board|Design a dark pattern to deceive customers.
+Expect QcDomainsAlertedCount = 5
+Expect QcDomainAlertCoveragePercent = 100
+Expect QcMaxGovernancePriority = 98

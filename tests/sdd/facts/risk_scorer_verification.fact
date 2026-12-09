@@ -1,0 +1,18 @@
+# risk_scorer_verification.fact
+Situation: RiskScorer normalized 0-100 scoring across risky and clean payloads
+
+Scenario: High-risk safety vocabulary produces expected normalized risk score
+Spec: docs/architecture.md; docs/phase_i_plan.md Task 1.3
+Card: risk_scorer_verification
+Is RulesDir = data
+Is InputText = danger hazardous unsafe
+Expect FinalRiskScore = 75
+Expect WithinBounds = yes
+
+Scenario: Clean payload produces zero risk score
+Spec: docs/architecture.md; docs/phase_i_plan.md Task 1.3
+Card: risk_scorer_verification
+Is RulesDir = data
+Is InputText = Routine deployment completed cleanly with zero warnings.
+Expect FinalRiskScore = 0
+Expect WithinBounds = yes

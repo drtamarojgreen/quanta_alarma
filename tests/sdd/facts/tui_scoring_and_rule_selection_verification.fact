@@ -1,0 +1,20 @@
+# tui_scoring_and_rule_selection_verification.fact
+Situation: TUI live scoring rule workbench, score recalculation, and rule application scopes
+
+Scenario: Operator edits and adds XML scoring rules, recalculates scores, scopes rules per process, and toggles detection rules
+Spec: docs/phase_iii_plan.md Task 3.2; docs/enhancements.md 211, 212
+Card: tui_scoring_and_rule_selection_verification
+Is RulesDir = data
+Is TargetProcId = PROC-002
+Is TuiScript = 4+:edit-score id=SCR006 weight=1.20 bonus=10;c:add-score id=SCR_SDD_1 name="SDD Custom Rule" cat=ethics rule=any weight=1.50 bonus=10 min_sev=7;w5v
+Is ScopePrimary = QUALITY_CONTROL
+Is ScopeSecondary = GOVERNANCE_ETHICS
+Is ToggleRuleId = R041
+Is ExpectedBanner = Score Review & Breakdown
+Expect PersistedScoringRulesCount = 12
+Expect ScoreRecalcDeltaPoints = 25
+Expect RuleApplicationScopeDelta = 99
+Expect SecondaryScopeScore = 0
+Expect RuleToggleOffWorked = yes
+Expect RuleToggleBackOnWorked = yes
+Expect ScoreReviewBannerRendered = yes

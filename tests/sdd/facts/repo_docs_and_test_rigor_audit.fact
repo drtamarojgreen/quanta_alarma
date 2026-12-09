@@ -1,0 +1,11 @@
+# repo_docs_and_test_rigor_audit.fact
+Situation: Documentation hygiene, Makefile completeness, workspace cleanliness, and test/SDD rigor audit
+
+Scenario: Documentation, workspace hygiene, header test coverage, and 1:1 C++ card/.fact compliance score 100
+Spec: docs/RESTRICTIONS_ENHANCEMENTS.md; docs/enhancements.md 220, 224
+Card: repo_docs_and_test_rigor_audit
+Expect DocHygieneScore = 100
+Expect TestRigorScore = 100
+Expect HeaderTestCoveragePercent = 100
+Expect BinaryArtifactsFound = 0
+Expect LazyBinarySddCards = 0

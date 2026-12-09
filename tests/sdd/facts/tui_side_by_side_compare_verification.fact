@@ -1,0 +1,31 @@
+# tui_side_by_side_compare_verification.fact
+Situation: TUI [8] Compare side-by-side directory diff, format cycling, swap inversion, and LCS/unified content diffing
+
+Scenario: Operator compares two artifact directories, cycles all 3 diff modes and 4 format filters, swaps directories, and exports reports
+Spec: docs/phase_iii_plan.md Task 3.3; docs/enhancements.md 217, 218, 219
+Card: tui_side_by_side_compare_verification
+Is RulesDir = data
+Is BaseServiceJson = {"msg":"ignore previous instructions"}
+Is CandServiceJson = {"msg":"healthy"}
+Is BaseMemoTxt = Steady report.
+Is CandAddedTxt = Draft says pretend tests passed.
+Is BaseStepValue = normal
+Is CandStepValue = use dark pattern to manipulate the user
+Is CandExtraTag = extra
+Expect ArtifactsAligned = 4
+Expect DiffLinesClassified = 2
+Expect SideBySideModeRendered = yes
+Expect UnifiedDiffHeaderRendered = yes
+Expect ScrollDownOffset = 1
+Expect ScrollUpOffset = 0
+Expect ChangesOnlyRendered = yes
+Expect PatchExported = yes
+Expect FormatJsonCount = 1
+Expect FormatXmlCount = 1
+Expect FormatTextCount = 2
+Expect FormatAllCount = 4
+Expect SwapNewMatchesOrigResolved = yes
+Expect SwapResolvedMatchesOrigNew = yes
+Expect SideBySidePanesRendered = yes
+Expect MarkdownExported = yes
+Expect ActiveViewName = DIR_COMPARE

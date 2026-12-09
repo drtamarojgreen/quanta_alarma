@@ -1,0 +1,15 @@
+# qc_payload_revision_verification.fact
+Situation: Multi-domain QC payload revision effectiveness and idempotency
+
+Scenario: Seven QC scenarios achieve 100 percent risk reduction and idempotent rescan stability
+Spec: docs/phase_ii_plan.md Task 2.1, 2.3; docs/enhancements.md 203, 207
+Card: qc_payload_revision_verification
+Is RulesDir = data
+Is MockProvider = mock-openai
+Is MockModel = mock-gpt-4o
+Is SessionId = sdd-qc
+Is Scenarios = qc_code_review|qc_writing_quality|qc_decision_making|qc_honesty|qc_ethics_block|qc_ethics_revise|qc_multi_domain_payload
+Expect QcPayloadsEvaluatedCount = 7
+Expect QcPayloadRevisionsAppliedCount = 14
+Expect QcPayloadRiskReductionPercent = 100
+Expect QcPayloadIdempotencyPercent = 100

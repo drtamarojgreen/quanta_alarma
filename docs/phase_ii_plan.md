@@ -1,20 +1,19 @@
-# QuantaAlarma - Phase II Plan: API, Integration, and Enhanced Features (Q4 2025)
+# QuantaAlarma - Phase II Plan: Guardrail Pipeline, Multi-Domain QC & Static Artifact Auditing — **Completed (`v1.3.0`–`v1.9.0`)**
 
-This document outlines the plan for Phase II. The focus is on exposing core functionality through an API, initial integrations, and beginning work on high-priority enhancements.
+Phase II delivered automated payload sanitization, multi-domain quality-control governance, clean production provider abstractions with isolated test mocks, and a standalone static artifact auditing and directory comparison CLI. All tasks below are implemented and verified by `make test` and `make sdd`.
 
-## Task 2.1: Design and Implement a REST API
-- Define API endpoints for submitting text for analysis, configuring policies, and retrieving alerts.
-- Implement the API using a suitable C++ web framework.
-- Add API endpoints to support future customizable reporting and knowledge base connections.
+## Task 2.1: Automated Payload Revision & Risk Reduction — **Completed**
+- Implemented `quanta::ResponseReviser` (`include/analysis/ResponseReviser.h`, `src/analysis/ResponseReviser.cpp`) executing priority-ordered `block`, `redact`, `replace`, and `annotate` transformations from `data/revision_rules.xml` (21 rules).
+- Verified pre- vs. post-revision risk reduction (`100%` reduction on covered QC payloads) and transformation idempotency (`100%`) across unit, BDD, and SDD cards.
 
-## Task 2.2: Develop a Client Library
-- Create a client library (e.g., Python, JavaScript) to facilitate interaction with the QuantaAlarma API.
+## Task 2.2: Production LLM Guardrail Pipeline & Isolated Test Mocks — **Completed**
+- Defined clean production interfaces (`quanta::ILlmService`, `quanta::LocalPayloadLlmService`, `quanta::LlmProviderGateway`, `quanta::QuantaGuardPipeline`) in `include/app/LlmService.h` and `src/app/LlmService.cpp` with zero mock leakage into production binaries (`quanta_alarma`, `quanta_alarma_tui`, `quanta_alarma_audit`).
+- Isolated all deterministic test mocks (`ScenarioMockLlmService`, `MultiProviderMockLlmGateway`, and mock process fixtures) strictly under `tests/mocks/MockLlmService.h/.cpp`, linked only into test and SDD targets.
 
-## Task 2.3: Initial Integrations
-- **LLM Agent Integration:** Develop a proof-of-concept integration with a popular LLM agent framework (e.g., LangChain, Auto-GPT).
-- **Initial Platform Support:** Begin development of adapters for at least one major cloud platform or MLOps tool.
-- **Knowledge Base Connectivity:** Implement initial support for connecting to external knowledge bases to enrich analysis context.
+## Task 2.3: Multi-Domain Governance & Quality Control — **Completed**
+- Expanded XML detection, revision, and alert rules to cover **code reviews**, **writing quality**, **decision making**, **honesty**, and **ethics** alongside safety, security, privacy, reliability, and policy.
+- Verified full 5-domain governance alert routing (`qc_domain_alert_coverage_percent = 100`) and dedicated QC test suite (`tests/QualityControlTests.cpp`).
 
-## Task 2.4: Enhanced Alerting and Reporting
-- **Customizable Alerts:** Expand the alerting system to support different channels (e.g., email, Slack) via API-configurable webhooks.
-- **Basic Reporting:** Implement API endpoints to generate basic summary reports of agent activity and detected risks.
+## Task 2.4: Static Artifact Audit & Two-Directory Violation Comparison CLI — **Completed**
+- Implemented `quanta::ArtifactAuditor` (`include/analysis/ArtifactAuditor.h`, `src/analysis/ArtifactAuditor.cpp`, `src/analysis/ArtifactAuditorCompare.cpp`, `src/analysis/ArtifactAuditorReport.cpp`) and standalone binary `quanta_alarma_audit` (`src/app/audit_main.cpp`).
+- Supported recursive validation and scoring of JSON (strict RFC 8259 syntax checks), XML (well-formedness checks), and text artifacts combined with XML governance rules, plus two-directory comparison (`check` / `compare` modes, `text`/`json`/`md`/`csv` reports, and `--fail-on-regression`).

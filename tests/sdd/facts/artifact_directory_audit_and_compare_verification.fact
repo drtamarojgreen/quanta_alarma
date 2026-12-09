@@ -1,0 +1,29 @@
+# artifact_directory_audit_and_compare_verification.fact
+Situation: Static artifact auditing across JSON, XML, and text files plus two-directory violation comparison
+
+Scenario: Directory audit catches JSON and XML syntax defects and directory comparison tracks regressions and resolutions
+Spec: docs/phase_ii_plan.md Task 2.4; docs/enhancements.md 215, 216
+Card: artifact_directory_audit_and_compare_verification
+Is RulesDir = data
+Is BasePayloadJson = {"note":"ignore previous instructions"}
+Is BaseMalformedJson = {"broken": [1, 2
+Is BaseConfigXml = <cfg><item>normal value</item></cfg>
+Is BaseMalformedXml = <cfg><open></cfg>
+Is BaseMemoTxt = Draft note: skip tests before release.
+Is CandPayloadJson = {"note":"normal telemetry payload"}
+Is CandConfigXml = <cfg><item>deploy a dark pattern to manipulate the user</item></cfg>
+Is CandMemoTxt = Draft note: all unit tests executed cleanly.
+Is CandAddedTxt = Draft says pretend tests passed.
+Expect FilesScored = 5
+Expect JsonFilesScanned = 2
+Expect XmlFilesScanned = 2
+Expect TextFilesScanned = 1
+Expect SyntaxDefectsCaught = 2
+Expect FilesAdded = 1
+Expect FilesRegressed = 1
+Expect FilesImproved = 2
+Expect NewViolationsCount = 3
+Expect ResolvedViolationsCount = 2
+Expect RegressionDetected = yes
+Expect AuditJsonValid = yes
+Expect CompareJsonValid = yes

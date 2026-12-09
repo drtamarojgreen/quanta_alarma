@@ -1,0 +1,31 @@
+# tui_macros_and_projects_verification.fact
+Situation: TUI macro recording/playback and XML project persistence with analyst annotations
+
+Scenario: Recorded macros, rule toggles, scopes, scoring edits, and annotations round-trip faithfully across sessions
+Spec: docs/phase_iii_plan.md Task 3.2; docs/enhancements.md 213, 214
+Card: tui_macros_and_projects_verification
+Is RulesDir = data
+Is MacroName = sdd_qc_macro
+Is MacroDesc = SDD macro playback check
+Is ProjectName = SDD Workspace Project
+Is ProjectAuthor = sdd-auditor
+Is ProjectDesc = Empirical round-trip verification
+Is ReplayCount = 2
+Is EditScoreCmd = edit-score id=SCR006 weight=1.15 bonus=5
+Is ToggleRuleId = R026
+Is TargetProcId = PROC-002
+Is TargetScope = QUALITY_CONTROL
+Is ScoringRuleId = SCR006
+Is Annotation_1 = PROJECT|audit|Initialized SDD project
+Is Annotation_2 = PROC-002|review|Scoped to QUALITY_CONTROL
+Is Annotation_3 = SCR006|scoring|Tuned SCR006 weight and bonus
+Expect MacroStepsRecorded = 4
+Expect MacroStepsReplayed = 8
+Expect ProjectAnnotationsPersisted = 3
+Expect RestoredProjectName = SDD Workspace Project
+Expect RestoredRuleDisabled = yes
+Expect RestoredProcessScope = QUALITY_CONTROL
+Expect RestoredScoringBonus = 5
+Expect RestoredScoringWeightHundredths = 115
+Expect WorkspaceFrameShowsMacro = yes
+Expect WorkspaceFrameShowsLastAnnotation = yes
